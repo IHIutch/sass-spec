@@ -85,3 +85,75 @@ a {
 b {
   c: midstream;
 }
+
+<===>
+================================================================================
+<===> through_forward/variable/input.scss
+@use "downstream";
+
+a {b: downstream.$c}
+
+<===> through_forward/variable/_downstream.scss
+@forward "midstream";
+
+<===> through_forward/variable/_midstream.scss
+@forward "upstream";
+
+$c: midstream;
+
+<===> through_forward/variable/_upstream.scss
+$c: upstream;
+$d: other;
+
+<===> through_forward/variable/output.css
+a {
+  b: midstream;
+}
+
+<===>
+================================================================================
+<===> through_forward/function/input.scss
+@use "downstream";
+
+a {b: downstream.c()}
+
+<===> through_forward/function/_downstream.scss
+@forward "midstream";
+
+<===> through_forward/function/_midstream.scss
+@forward "upstream";
+
+@function c() {@return midstream}
+
+<===> through_forward/function/_upstream.scss
+@function c() {@return upstream}
+@function d() {@return other}
+
+<===> through_forward/function/output.css
+a {
+  b: midstream;
+}
+
+<===>
+================================================================================
+<===> through_forward/mixin/input.scss
+@use "downstream";
+
+@include downstream.a;
+
+<===> through_forward/mixin/_downstream.scss
+@forward "midstream";
+
+<===> through_forward/mixin/_midstream.scss
+@forward "upstream";
+
+@mixin a() {b {c: midstream}}
+
+<===> through_forward/mixin/_upstream.scss
+@mixin a() {b {c: upstream}}
+@mixin d() {b {c: other}}
+
+<===> through_forward/mixin/output.css
+b {
+  c: midstream;
+}
